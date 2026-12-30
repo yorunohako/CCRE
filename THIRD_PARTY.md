@@ -14,6 +14,7 @@
 
 ## 文档与样片
 
-- 论文公式使用 [KaTeX](https://katex.org/) 0.16.22 排版，附[许可文本](licenses/KATEX.txt)。
+- 论文 PDF 中的公式使用 [KaTeX](https://katex.org/) 0.16.22 排版，附[许可文本](licenses/KATEX.txt)。
+- 网页版公式由 [Tectonic](https://github.com/tectonic-typesetting/tectonic/blob/master/LICENSE) 编译 LaTeX 源稿，再用 [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright) 导出为 SVG。Tectonic 采用 MIT 许可，各依赖适用其自身条款。PyMuPDF 提供 AGPL 和商业许可。两者仅在制作文档时使用。
 - 论文中的海岸示例和手册中的演示照片取自 [RevelRAW Sample RAW Files](https://github.com/tellodaniel/revelraw-sample-raw-files) 的 CC0 素材。手册中的文件名用于演示。
 - 本项目与 darktable、FFmpeg 和 Microsoft 没有隶属关系。
