@@ -1,6 +1,6 @@
-<h1 align="center">CCRE</h1>
+<h1 align="center">Cinematic Color Reverse Engine</h1>
 
-<p align="center"><strong>从电影里取色，在自己的 RAW 照片上试色。</strong></p>
+<p align="center"><strong>电影色彩逆向引擎（CCRE）</strong>　·　从影片提取配色，为 RAW 照片生成可编辑的 darktable 配方</p>
 <p align="center">
   <strong><a href="https://github.com/yorunohako/CCRE/releases/latest/download/CCRE-0.1.0-Windows-x64.zip">下载 Windows x64 版</a></strong>　·　<a href="#start-here">安装</a>　·　<a href="#manual-index">使用手册</a>　·　<a href="#coast">三档实拍对照</a>　·　<a href="#methods">算法论文</a>　·　<a href="#build">源码构建</a>
 </p>
@@ -459,13 +459,40 @@ CCRE 将取样画面分成七个明度区间，分别统计接近灰色的区域
 
 ## 基于明度分区的电影色彩迁移
 
-<p align="center"><strong>CCRE 的三档风格化与 RAW 照片适配</strong></p>
-<p align="center">CCRE 0.1.0　·　技术论文　·　2026 年 12 月</p>
-<p align="center"><a href="docs/CCRE-算法与验证.pdf">论文 PDF（9 页）</a>　·　<a href="docs/equations.tex">LaTeX 公式源文件</a>　·　<a href="#results">实验结果</a>　·　<a href="#coast">样片对照</a>　·　<a href="#reproduce">复算与数据</a></p>
+<p align="center"><strong>三档风格化与 RAW 照片适配</strong></p>
+<p align="center">Cinematic Color Reverse Engine（CCRE，电影色彩逆向引擎）　·　0.1.0　·　2026 年 12 月</p>
+<p align="center"><a href="docs/CCRE-算法与验证.pdf">论文 PDF（10 页）</a>　·　<a href="docs/equations.tex">LaTeX 公式源文件</a>　·　<a href="#paper-contents">目录</a>　·　<a href="#paper-terms">主要术语</a>　·　<a href="#results">实验结果</a>　·　<a href="#coast">样片对照</a>　·　<a href="#reproduce">复算与数据</a></p>
 
 **摘要**　电影画面中，布景的固有色与跨镜头共有的偏色往往交织在一起。若直接迁移画面主色，照片容易偏向场景中某一物体的颜色。CCRE 在七个明度区间内分别估计近中性偏色与场景色，依据跨镜头的颜色一致性求解低、中、高三档 darktable 配方。两种电影配色与六张 RAW 照片组成 12 组配对。三档相对原编辑的平均颜色变化量依次为 1.220、2.172、3.235。在 24 次相邻档对照中，匹配全局彩度参数后，图像间颜色距离的中位数仍为 0.634。按照片显影结果调整配方后，超出预设明暗限制的结果由 3 个减至 0 个，但一组配对中低档的变化量超过了中档。
 
 **关键词**　色彩迁移　·　Oklab　·　正则化最小二乘　·　RAW 显影　·　darktable
+
+<a name="paper-contents"></a>
+
+#### 目录
+
+1. [电影风格化与分色复现](#paper-1)
+2. [影片取样与分区测色](#paper-2)
+3. [跨镜头的颜色一致性与目标偏色](#paper-3)
+4. [三档风格化的参数求解](#paper-4)
+5. [依据显影结果调整照片配方](#paper-5)
+6. [已知分色的复现实验](#paper-6)
+7. [全局彩度无法单独解释档位差异](#paper-7)
+8. [海岸照片与双色块的分档对照](#paper-8)
+9. [讨论与结论](#paper-9)
+
+<a name="paper-terms"></a>
+
+#### 主要术语
+
+- **色彩迁移**（color transfer）　把参考画面的配色特征用于另一幅图像。
+- **明度**（lightness）　Oklab 的 L 分量，决定像素所属的明暗区间。
+- **彩度**（chroma）　颜色在 Oklab 空间中到中性轴的距离。
+- **近中性偏色**（near-neutral color cast）　从接近灰色的像素估计的偏色方向和幅度。
+- **色相集中度**（hue concentration）　衡量颜色集中在少数色相上的程度。
+- **正则化最小二乘**（regularized least squares）　在拟合目标偏色的同时，限制色轮的调节幅度。
+
+<a name="paper-1"></a>
 
 ### 1　电影风格化与分色复现
 
@@ -484,6 +511,8 @@ CCRE 将取样画面分成七个明度区间，分别统计接近灰色的区域
 <p align="center"><a name="eq-01"></a><picture><source media="(max-width: 620px)" srcset="docs/figures/narrow/eq-01.svg"><img src="docs/figures/eq-01.svg" alt="式（1）　同位置像素在 Oklab 空间中的平均欧氏距离乘以 100"></picture></p>
 
 > **指标解释**　原编辑指照片在应用配方前的暗房显影结果。以原编辑为参照，D 表示改动幅度。以已知配方的显影结果为参照，D 表示复现误差。两者都不评价照片的美感。
+
+<a name="paper-2"></a>
 
 ### 2　影片取样与分区测色
 
@@ -514,6 +543,8 @@ CCRE 按片源色彩标签或用户指定的设置将画面转换到显示空间
 设 <i>δ</i><sub>i</sub> 为段内像素到未限长中位数向量的距离中位数。小面积或颜色分散的区间在下式中权重较低。各组按该权重分别求 B 和 P 的均值。
 
 <p align="center"><a name="eq-05"></a><picture><source media="(max-width: 620px)" srcset="docs/figures/narrow/eq-05.svg"><img src="docs/figures/eq-05.svg" alt="式（5）　由区间覆盖面积和颜色离散度确定的帧权重"></picture></p>
+
+<a name="paper-3"></a>
 
 ### 3　跨镜头的颜色一致性与目标偏色
 
@@ -547,6 +578,8 @@ CCRE 按片源色彩标签或用户指定的设置将画面转换到显示空间
 
 > **色相集中的影响**　当 H 从 0 变成 1，高档的场景色占比由 74% 降至 40.7%。该比例只取决于影片统计，与待处理照片无关。
 
+<a name="paper-4"></a>
+
 ### 4　三档风格化的参数求解
 
 用四维向量 p = (<i>x</i><sub>s</sub>, <i>y</i><sub>s</sub>, <i>x</i><sub>h</sub>, <i>y</i><sub>h</sub>) 表示阴影、高光两个色轮。每个色轮的强度与色相角分别对应向量的长度与方向。对每个明度区间，CCRE 用 darktable 5.8.0 实测的 2 × 4 局部响应矩阵 <i>R</i><sub>i</sub>，预测中性灰在 a、b 上的偏移。
@@ -576,6 +609,8 @@ q 表示经色相集中度和中性像素比例校正的对数彩度比。全局
 低、中、高三档依次取 <i>b</i><sub>k</sub> = (0.065, 0.135, 0.22)。q 为负时，<i>a</i><sub>k</sub> 依次为 0.32、0.64、1.00，否则依次为 0.11、0.23、0.38。在相同档位下，降低彩度的幅度上限大于提高彩度的幅度上限。
 
 > **测量值与设计参数**　<i>R</i><sub>i</sub> 来自实测。表 1 的系数、彩度基准 0.035 和跨度基准 0.55 均由设计者选定。高档提高了覆盖较少的区间的相对权重，因而也可能改变色轮方向。
+
+<a name="paper-5"></a>
 
 ### 5　依据显影结果调整照片配方
 
@@ -607,6 +642,8 @@ q 表示经色相集中度和中性像素比例校正的对数彩度比。全局
 
 > **适配的保护范围**　若两个候选均未通过，程序保留原档。原档本身仍可能超限。高亮衣物、人物肤色和有意保留的特殊光线仍需人工判断。
 
+<a name="paper-6"></a>
+
 ### 6　已知分色的复现实验
 
 为获得可核对的参考值，实验在画面副本上施加已知的阴影与高光分色。单片估计只接收处理后的画面。将估计配方和已知配方分别应用于独立色彩图版，按式（1）在 32 × 32 个色块中心计算复现误差。未给出建议的观测沿用原编辑，仍计入平均误差。
@@ -632,6 +669,8 @@ q 表示经色相集中度和中性像素比例校正的对数彩度比。全局
 > **适用范围**　这些片段来自已有影片，且参与了版本选择。该实验衡量的是已知分色的复现误差，无法据此判定三档风格化配方的审美优劣。
 
 <a name="results"></a>
+
+<a name="paper-7"></a>
 
 ### 7　全局彩度无法单独解释档位差异
 
@@ -660,6 +699,8 @@ q 表示经色相集中度和中性像素比例校正的对数彩度比。全局
 在 36 次适配中，35 次接受新配方，1 次保留原档。至少一项指标超限的结果由 3 个降至 0 个。偏暖树林照片在高档下的亮端近截断面积占比相对原编辑的增幅由 4.488 个百分点降至 0。适配前，12 组配对的 D 均逐档增加，适配后有 11 组保持这一次序。低彩度影片与高调海滩照片配对时，低、中、高档的 D 分别为 0.922、0.875、1.352。
 
 > **目标偏色与变化量**　适配以减小目标残差为准。若原编辑与电影的偏色方向相反，达到目标可能需要对原编辑作更大幅度的调整。
+
+<a name="paper-8"></a>
 
 ### 8　海岸照片与双色块的分档对照
 
@@ -691,6 +732,8 @@ q 表示经色相集中度和中性像素比例校正的对数彩度比。全局
 <p align="center"><img src="docs/figures/table-3.svg" alt="表 3　双色块输入在三个档位下的暗部与亮部预测偏移、全局彩度和对比度。数值见复算段落的 CSV。"></p>
 
 随档位升高，模型预测的中性灰在暗部向黄偏移、在亮部向蓝偏移，偏移幅度均增大，而全局彩度参数逐档降低。按式（18）计算，最佳倍数为 3.075297，残差为 0.001991。
+
+<a name="paper-9"></a>
 
 ### 9　讨论与结论
 
