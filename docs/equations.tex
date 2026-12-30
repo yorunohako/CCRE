@@ -75,15 +75,15 @@
 \end{equation}
 
 \begin{equation}\label{eq:photo-target}
-  t_i=b_i\!\left(1-f\,\frac{\|d_i\|_2}{\|d_i\|_2+0.004}\right)+\alpha d_i
+  d_i=R_i p,\qquad t_i=b_i\!\left(1-f\,\frac{\|d_i\|_2}{\|d_i\|_2+0.004}\right)+\alpha d_i
 \end{equation}
 
 \begin{equation}\label{eq:residuals}
-  r=\left(6\Delta C,\;\Delta S,\;0.7\Delta\bar L,\;\left\{7\sqrt{W_i/Z}\,(\hat b_i-t_i)\right\}_{i=1}^{7}\right)
+  \begin{gathered}W_i=\min\!\left(1,\frac{\sum_{j\in I_i} k_j}{0.015\,N}\right)\sqrt{z_i},\qquad Z=\max\!\left(1,\sum_{i=1}^{7} W_i\right),\\[5pt]e_i=7\sqrt{W_i/Z}\,(\hat b_i-t_i),\qquad r=\bigl(6\Delta C,\,\Delta S,\,0.7\Delta\bar L,\,e_1,\ldots,e_7\bigr)\end{gathered}
 \end{equation}
 
 \begin{equation}\label{eq:bounded-update}
-  \min_{x_{\min}\le x\le x_{\max}}\;\|r_0+Jx\|_2^2+3\times10^{-5}\|x\|_2^2
+  \min_x\bigl\{\|r_0+Jx\|_2^2+3\times10^{-5}\|x\|_2^2\bigr\},\qquad x_{\min}\le x\le x_{\max}
 \end{equation}
 
 \begin{equation}\label{eq:tier-projection}
