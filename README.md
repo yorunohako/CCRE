@@ -485,12 +485,12 @@ CCRE 将取样画面分成七个明度区间，分别统计接近灰色的区域
 
 #### 主要术语
 
-- **色彩迁移**（color transfer）　把参考画面的配色特征用于另一幅图像。
-- **明度**（lightness）　Oklab 的 L 分量，决定像素所属的明暗区间。
-- **彩度**（chroma）　颜色在 Oklab 空间中到中性轴的距离。
-- **近中性偏色**（near-neutral color cast）　从接近灰色的像素估计的偏色方向和幅度。
-- **色相集中度**（hue concentration）　衡量颜色集中在少数色相上的程度。
-- **正则化最小二乘**（regularized least squares）　在拟合目标偏色的同时，限制色轮的调节幅度。
+- **色彩迁移**（Color Transfer）　把参考画面的配色特征用于另一幅图像。
+- **明度**（Lightness）　Oklab 的 L 分量，决定像素所属的明暗区间。
+- **彩度**（Chroma）　颜色在 Oklab 空间中到中性轴的距离。
+- **近中性偏色**（Near-Neutral Color Cast）　从接近灰色的像素估计的偏色方向和幅度。
+- **色相集中度**（Hue Concentration）　衡量颜色集中在少数色相上的程度。
+- **正则化最小二乘**（Regularized Least Squares）　在拟合目标偏色的同时，限制色轮的调节幅度。
 
 <a name="paper-1"></a>
 
