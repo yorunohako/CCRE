@@ -1,0 +1,15 @@
+/target/
+/dist/
+/gen/
+*.pdb
+*.obj
+*.ilk
+*.log
+*.ccre
+*.xmp
+*.db
+*.db-*
+.env
+.env.*
+/.idea/
+/.vscode/

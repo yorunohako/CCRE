@@ -1,0 +1,8 @@
+#wipeKnob{position:absolute;z-index:2;inset:0 auto 0 var(--split);width:28px;transform:translateX(-50%);cursor:ew-resize;touch-action:none;user-select:none;outline:none}
+#wipeKnob::before,#wipeKnob::after{position:absolute;content:"";pointer-events:none}
+#wipeKnob::before{left:calc(50% - .5px);top:0;bottom:0;width:1px;background:#f6f6f6;box-shadow:0 0 2px #000}
+#wipeKnob::after{content:"‹ ›";left:50%;top:50%;width:25px;height:30px;transform:translate(-50%,-50%);background:#17191de8;text-align:center;font:600 17px/27px "Segoe UI",sans-serif;color:#fff;border-radius:5px;box-shadow:inset 0 0 0 1px #fffd,0 1px 5px #0004}
+#wipeKnob[aria-orientation=vertical]{inset:var(--split) 0 auto;width:auto;height:28px;transform:translateY(-50%);cursor:ns-resize}
+#wipeKnob[aria-orientation=vertical]::before{inset:calc(50% - .5px) 0 auto;width:auto;height:1px}
+#wipeKnob[aria-orientation=vertical]::after{transform:translate(-50%,-50%) rotate(90deg)}
+#wipeKnob:is(:focus-visible,:hover)::after{color:white;background:#165194}

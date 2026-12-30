@@ -1,0 +1,15 @@
+CCRE 0.1.0    /    Windows x64
+
+开始使用
+
+1. 将压缩包完整解压到可写文件夹。请保留同一目录下的 CCRE.exe、ccre.lua、ccre-preview.exe 和 ccre-snapshot.dll。
+2. 另行获取 Windows 版 FFmpeg，把 ffmpeg.exe 放到 CCRE.exe 旁。也可以将 CCRE_FFMPEG 设为它的绝对路径。
+   https://ffmpeg.org/download.html
+3. 系统需要 Microsoft Edge WebView2 运行时。照片联动另需安装含 Lua 与 MCP 的 darktable 5.8.0 Windows x64。
+   https://developer.microsoft.com/microsoft-edge/webview2/
+   https://www.darktable.org/install/
+4. 双击 CCRE.exe。首次操作请打开《CCRE 使用手册》第 3 页。另附《基于明度分区的电影色彩迁移》，介绍算法、实验及适用范围。
+
+程序在本机处理素材。工程和导出的分析记录可能包含素材名称、路径或画面信息，请在分享前单独检查。不要将运行后生成的 Data 文件夹随程序一起分发。
+
+桥接源码和编译说明位于 bridge。完整桌面程序的构建脚本位于源码仓库的 tools 目录。第三方说明与许可见 THIRD_PARTY.md、COPYING.txt 和 licenses 目录。
